@@ -1,0 +1,48 @@
+{
+  "name": "restaurant-lab-explain",
+  "displayName": "Restaurant Lab: Explain with AI",
+  "description": "По горячей клавише отправляет выделенный код в OpenAI и показывает ответ в панели.",
+  "version": "0.1.0",
+  "publisher": "lab12-local",
+  "engines": {
+    "vscode": "^1.82.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onCommand:restaurantLab.explainSelection"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "restaurantLab.explainSelection",
+        "title": "Restaurant Lab: Объяснить выделение (ИИ)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "restaurantLab.explainSelection",
+        "key": "ctrl+shift+e",
+        "mac": "cmd+shift+e",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Restaurant Lab AI",
+      "properties": {
+        "restaurantLab.openaiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API-ключ OpenAI (храните в User settings, не коммитьте в репозиторий)."
+        },
+        "restaurantLab.openaiModel": {
+          "type": "string",
+          "default": "gpt-4o-mini"
+        },
+        "restaurantLab.customPrompt": {
+          "type": "string",
+          "default": "",
+          "description": "Если не пусто — используется вместо «Объясни этот код…»."
+        }
+      }
+    }
+  }
+}
