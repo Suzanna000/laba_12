@@ -1,0 +1,6 @@
+[run]
+omit =
+    app/bad_code_lab3.py
+
+[report]
+fail_under = 90
