@@ -1,0 +1,14 @@
+{% extends "ui_base.html" %}
+{% block title %}Персонал — Restaurant OS{% endblock %}
+{% block body %}
+<h1>Персонал (только admin)</h1>
+<table>
+  <thead><tr><th>ID</th><th>Email</th><th>Имя</th><th>Роль</th><th>Активен</th></tr></thead>
+  <tbody>
+  {% for u in users %}
+    <tr><td>{{ u.id }}</td><td>{{ u.email }}</td><td>{{ u.full_name }}</td><td>{{ u.role }}</td><td>{{ u.is_active }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p><a href="/ui/panel">← Назад в панель</a></p>
+{% endblock %}

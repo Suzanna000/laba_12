@@ -1,0 +1,25 @@
+{% extends "ui_base.html" %}
+{% block title %}Панель — Restaurant OS{% endblock %}
+{% block body %}
+<h1>Restaurant OS</h1>
+<p>Вошли как <strong>{{ user.full_name }}</strong> ({{ user.role }}).</p>
+<p>Столов в базе: <strong>{{ tables_n }}</strong>.</p>
+{% if show_admin %}
+<p><a href="/ui/admin/staff">Админ: список персонала</a></p>
+{% endif %}
+<h2>Последние заказы</h2>
+<table>
+  <thead><tr><th>ID</th><th>Стол</th><th>Статус</th><th>Создан</th></tr></thead>
+  <tbody>
+  {% for o in orders %}
+    <tr><td>{{ o.id }}</td><td>{{ o.table_id }}</td><td>{{ o.status }}</td><td>{{ o.created_at }}</td></tr>
+  {% else %}
+    <tr><td colspan="4">Нет заказов</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% if staff_preview %}
+<h2>Персонал (фрагмент)</h2>
+<ul>{% for s in staff_preview %}<li>{{ s.email }} — {{ s.role }}</li>{% endfor %}</ul>
+{% endif %}
+{% endblock %}

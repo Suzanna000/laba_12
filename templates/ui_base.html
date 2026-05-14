@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Restaurant OS{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 960px; }
+    nav a { margin-right: 1rem; }
+    .err { color: #a40000; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { border: 1px solid #ccc; padding: 0.4rem 0.6rem; text-align: left; }
+    th { background: #f4f4f4; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/ui/panel">Панель</a>
+    <a href="/docs">API</a>
+    <a href="/ui/logout">Выход</a>
+  </nav>
+  {% block body %}{% endblock %}
+</body>
+</html>
